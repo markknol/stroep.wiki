@@ -47,7 +47,7 @@ Create a `MovieClip` called `HomePageVC`. Draw a square in it (about 500x400 px)
 Create a `Main.as` and place it in the root of your project, and use this as Document Class. If you are creating a project from external code editor, mark this file as 'always compile' or compile starting point.
 
 Note: This is the most simple usage of the framework. Ofcourse there are more settings available.
-```
+```as3
 package
 {
 	import flash.display.Sprite;
@@ -77,7 +77,7 @@ package
 ```
 
 It would be better to create a `Pages.as` file, which contains constants with all paths. This is very useful when pointing at multiple places to the same page.
-```
+```as3
 package
 {
 	public class Pages
@@ -94,7 +94,7 @@ package
 Now you have 3 pages ready to be used. You need some navigation buttons to navigate through the pages. Create 3 buttons for each page (home, contact, info). Find the buttons in your library and go to the linkage screen (right-click). Choose "_export for ActionScript_". In the _class_ input you should enter `HomePageButtonVC` and the base class should be `nl.stroep.flashflowfactory.navigation.NavigationButton`. Apply this rule for all buttons, they should all extend `nl.stroep.flashflowfactory.navigation.NavigationButton`. Place the buttons on the stage and give them the _instance names_ 'buttonHome', 'buttonInfo', 'buttonContact'.
 
 Go to your `Main.as`. Replace all code to this code:
-```
+```as3
 package
 {
 	import flash.display.Sprite;
@@ -145,7 +145,7 @@ Run the movie; you should have a clickable+working "website" with navigation and
 ### Step 5: Customize settings + add Transitions
 Lets manipulate the default settings and add a slide transition (fading in from left). The animation-in effect should have an `Elastic.easeOut` and should take 1 second. The animation-out effect should be an `Strong.EaseIn` and should take 0.7 seconds. Note the easing functions are used from `TweenLite` package.
 
-```
+```as3
 package
 {
 	import flash.display.Sprite;
@@ -219,7 +219,7 @@ It is possible to add a title to all page references, which will be shown as bro
 
 Default the first item you'll add to the `pageFactory.` will be used as start page. You can override this by setting `pageFactory.defaultPageName`.
 
-```
+```as3
 package
 {
 	import flash.display.Sprite;
@@ -296,7 +296,7 @@ If you have multiple buttons, you can group them, to create an active state. Jus
 ## Click functions
 
 But that is not it. The `NavigationButton` class is very easy to configure. There is a `click` function, which should basically cover all types of button-click-functions you would ever create. See code below for the divers navigation button possibilities.
-```
+```as3
 import nl.stroep.flashflowfactory.navigation.NavigationButton;
 import nl.stroep.flashflowfactory.navigation.ButtonTypes;
 
@@ -337,7 +337,7 @@ function sayHelloTo( firstName:String, lastName:String ){
 
 ```
 It is even possible to dispatch global events. You can use the `EventCenter.getInstance()` to listen to them. Note; inside the `Page`-classes there is already an reference to the EventCenter Singleton, it is named `eventcenter`.
-```
+```as3
 // OPTION 1. dispatch event without parameters (type only, thats always required)
 myButton.click(MyCustomEvent, ButtonTypes.EVENT, "say_hello");
 
@@ -488,7 +488,7 @@ Standard page class. This class should be extended.
 ### How to overwrite default page settings
 
 Sometimes default settings aren't enough. It is possible to overwrite the settings of all pages. This should be done inside a custom class which extends `Page`, see this example:
-```
+```as3
 package  
 {
 	import flash.events.Event;
@@ -564,7 +564,7 @@ Creating a transition is a bit abstract because you don't have to set the time o
 
 Take a look at a simple transition, called `FadeTransition`. This one is already included in the transition packs, and this is from the `TweenLite` pack. This should give a clear example of how to setup an own transition:
 
-```
+```as3
 package nl.stroep.flashflowfactory.transitions 
 {
 	import com.greensock.plugins.AutoAlphaPlugin;
@@ -603,7 +603,7 @@ package nl.stroep.flashflowfactory.transitions
   * If there is video/sound or a `FLVPlayback` component on your page, it will not stop automatically. Please override the `onRemovedFromStage` function and call `player.stop()`. All types of streams should be stopped manually.
   * Always disable 'Automatically declare stage instances' when using a code centered project.
   * When using `EventCenter.getInstance().addEventListener` on a not-`EventManagedSprite`, you should call the `EventCenter.getInstance().removeListeners(this)` on `Event.REMOVED_FROM_STAGE`, since the `EventCenter` is a global object and keeps existing forever. Otherwise you have references to removed objects, which could cause strange behaviors.
-```
+```as3
 EventCenter.getInstance().addListener(this, MyCustomEvent.SAY_HELLO, onSayHello);
 
 // listen when clip is removed from the stage
