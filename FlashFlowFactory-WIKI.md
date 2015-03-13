@@ -550,7 +550,7 @@ When `autoShow` is `false` (not default) you are a bit more free where to place 
     `impact` distance from each child.
     `levels` levels which indicates how much 'children of children' the effect will apply.
 
-## How to create your own transition ## 
+## How to create your own transition
 
 When you want to create your own transition, you have to Implement ITransition, This means you have to create 2 functions:
   * `animateIn(page:Page, speed:Number, easing:Function):void`
