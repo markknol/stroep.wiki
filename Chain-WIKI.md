@@ -7,7 +7,7 @@ This is a util-class to make delayed function calling easy. You can make a chain
 
 ## Example 1 - The add function
 
-```
+```js
 var myChain:Chain = new Chain();
     
 myChain
@@ -35,7 +35,7 @@ one two three one two three one two three done.
 
 There are 2 animation functions: `animate()` and `animateAsync()`.
 
-```
+```js
 var myChain:Chain = new Chain();    
 myChain
    .animateAsync(myMc, {x:300,y:100}, 700, 10, Easing.elasticInOut) // tween object for 700ms, but start next item after 10 ms
@@ -52,7 +52,7 @@ function onChainComplete():void {
 # Documentation
 
 ## Chain
-```
+```js
 /// Stop playing, use doContinue to play futher from current point
 public function stop():void
 
