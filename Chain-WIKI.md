@@ -1,5 +1,3 @@
-# Chain WIKI
-
 <h4>This framework is not maintained anymore</h4>
 
 This is a util-class to make delayed function calling easy. You can make a chain of functions, by adding them with a delay in milliseconds. This chain can be executed multiple times, even in reversed order. It is also possible to chain tweens with the animate function.
