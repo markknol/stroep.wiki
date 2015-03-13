@@ -3,8 +3,6 @@
 
 <img src='http://blog.stroep.nl/wp-content/flashflowfactory1.png' align='right' alt='flash flow factory' title='flashflowfactory' width='250' />
 
-# Flashflowfactory Framework 
-
 _current version: 0.9 beta_
 
 This lightweight framework helps you to easily setup a flash website. It is called *flashflowfactory*.
